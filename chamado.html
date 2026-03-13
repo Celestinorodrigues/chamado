@@ -1,0 +1,125 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="pt-br"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</p>
+<p class="p1">&lt;title&gt;Demo Sistema de Chamados&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">body{</p>
+<p class="p1">font-family:Arial;</p>
+<p class="p1">background:#eef2f7;</p>
+<p class="p1">display:flex;</p>
+<p class="p1">justify-content:center;</p>
+<p class="p1">align-items:center;</p>
+<p class="p1">height:100vh;</p>
+<p class="p1">margin:0;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.box{</p>
+<p class="p1">background:white;</p>
+<p class="p1">padding:30px;</p>
+<p class="p1">width:380px;</p>
+<p class="p1">border-radius:10px;</p>
+<p class="p1">box-shadow:0 10px 30px rgba(0,0,0,0.1);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">input, textarea{</p>
+<p class="p1">width:100%;</p>
+<p class="p1">padding:10px;</p>
+<p class="p1">margin-top:10px;</p>
+<p class="p1">border-radius:6px;</p>
+<p class="p1">border:1px solid #ccc;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">button{</p>
+<p class="p1">width:100%;</p>
+<p class="p1">padding:12px;</p>
+<p class="p1">margin-top:15px;</p>
+<p class="p1">background:#2563eb;</p>
+<p class="p1">color:white;</p>
+<p class="p1">border:none;</p>
+<p class="p1">border-radius:6px;</p>
+<p class="p1">font-size:16px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.ticket{</p>
+<p class="p1">background:#f4f6fb;</p>
+<p class="p1">padding:8px;</p>
+<p class="p1">border-radius:6px;</p>
+<p class="p1">margin-bottom:10px;</p>
+<p class="p1">text-align:center;</p>
+<p class="p1">font-weight:bold;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="box"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="ticket" id="ticket"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;input id="nome" placeholder="Nome"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;input id="empresa" placeholder="Empresa"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;textarea id="problema" placeholder="Descreva o problema"&gt;&lt;/textarea&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button onclick="abrir()"&gt;Abrir Chamado&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;p id="msg"&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">let numero="CH"+Math.floor(Math.random()*90000)</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("ticket").innerText="Chamado "+numero</p>
+<p class="p2"><br></p>
+<p class="p1">function abrir(){</p>
+<p class="p2"><br></p>
+<p class="p1">let chamados=JSON.parse(localStorage.getItem("chamados")||"[]")</p>
+<p class="p2"><br></p>
+<p class="p1">let chamado={</p>
+<p class="p2"><br></p>
+<p class="p1">ticket:numero,</p>
+<p class="p1">nome:document.getElementById("nome").value,</p>
+<p class="p1">empresa:document.getElementById("empresa").value,</p>
+<p class="p1">problema:document.getElementById("problema").value,</p>
+<p class="p1">data:new Date().toLocaleString()</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">chamados.push(chamado)</p>
+<p class="p2"><br></p>
+<p class="p1">localStorage.setItem("chamados",JSON.stringify(chamados))</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("msg").innerHTML="✅ Chamado enviado!"</p>
+<p class="p2"><br></p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
